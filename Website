@@ -1,0 +1,318 @@
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  Calendar,
+  Ticket,
+  Video,
+  Mic2,
+  Mail,
+  MapPin,
+  ArrowRight,
+  Play,
+  Instagram,
+  Twitter,
+  Youtube,
+  Facebook,
+  Star
+} from "lucide-react";
+
+// --- Simple utility components (using Tailwind classes) ---
+const Container = ({ children, className = "" }) => (
+  <div className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>
+);
+
+const SectionTitle = ({ kicker, title, subtitle }) => (
+  <div className="mb-10 text-center">
+    {kicker && (
+      <p className="mb-2 text-xs uppercase tracking-[0.2em] text-gray-400">{kicker}</p>
+    )}
+    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+    {subtitle && <p className="mt-3 text-gray-500">{subtitle}</p>}
+  </div>
+);
+
+const Button = ({ children, className = "", as: As = "button", ...props }) => (
+  <As
+    className={`inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold shadow-sm transition hover:shadow-md active:scale-[.99] ${className}`}
+    {...props}
+  >
+    {children}
+  </As>
+);
+
+// --- Fake data ---
+const UPCOMING = [
+  { date: "Oct 12, 2025", city: "Austin, TX", venue: "Comedy Mothership (Main Room)", link: "#" },
+  { date: "Oct 20, 2025", city: "Dallas, TX", venue: "Hyena's Comedy Nightclub", link: "#" },
+  { date: "Nov 1, 2025", city: "Kansas City, MO", venue: "The Comedy Club of Kansas City", link: "#" },
+  { date: "Nov 14, 2025", city: "Denver, CO", venue: "Comedy Works (Larimer)", link: "#" },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      "A razor-sharp writer with the stage presence to match. JJ had the room roaring in minutes.",
+    source: "Club Booker, Austin",
+  },
+  {
+    quote:
+      "Ballsy, fresh, and oddly heartwarming. The kind of set you remember the next day.",
+    source: "Podcast Host",
+  },
+  {
+    quote:
+      "Watch this kid now so you can say you saw him before the theaters.",
+    source: "Touring Headliner",
+  },
+];
+
+const LOGOS = ["/logo1.svg", "/logo2.svg", "/logo3.svg", "/logo4.svg"]; // replace with press logos
+
+// --- Page ---
+export default function JJAlexanderSite() {
+  return (
+    <div className="min-h-screen bg-neutral-950 text-white">
+      {/* Nav */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur">
+        <Container className="flex items-center justify-between py-4">
+          <div className="flex items-center gap-3">
+            <Mic2 className="h-6 w-6" />
+            <span className="text-sm font-semibold tracking-wide">JJ Alexander</span>
+            <span className="ml-2 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-400 ring-1 ring-amber-500/30">
+              Golden Ticket
+            </span>
+          </div>
+          <nav className="hidden items-center gap-6 text-sm md:flex">
+            <a href="#tour" className="text-white/80 hover:text-white">Tour</a>
+            <a href="#clips" className="text-white/80 hover:text-white">Clips</a>
+            <a href="#about" className="text-white/80 hover:text-white">About</a>
+            <a href="#press" className="text-white/80 hover:text-white">Press Kit</a>
+            <a href="#contact" className="text-white/80 hover:text-white">Contact</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            <Button as="a" href="#tour" className="rounded-xl bg-white text-black hover:bg-white/90">
+              <Ticket className="h-4 w-4" /> Buy Tickets
+            </Button>
+          </div>
+        </Container>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_60%)]" />
+        <Container className="grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+          <div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-4xl font-extrabold tracking-tight sm:text-6xl"
+            >
+              Smart. Punchy. <span className="text-amber-400">Unforgettable.</span>
+            </motion.h1>
+            <p className="mt-5 max-w-xl text-lg text-white/70">
+              Stand-up from a new voice with the rare <span className="font-semibold text-white">Kill Tony Golden Ticket</span> —
+              sharp writing, fearless crowd work, and big laughs.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button as="a" href="#tour" className="rounded-xl bg-amber-400 text-black hover:bg-amber-300">
+                <Calendar className="h-4 w-4" /> See Dates
+              </Button>
+              <Button as="a" href="#clips" className="rounded-xl border border-white/20 bg-transparent text-white hover:border-white/40">
+                <Play className="h-4 w-4" /> Watch Clips
+              </Button>
+              <Button as="a" href="#press" className="rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20">
+                EPK <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-neutral-900 to-neutral-800 shadow-2xl"
+          >
+            <div className="absolute inset-0 grid place-items-center p-6">
+              <div className="relative w-full max-w-md text-center">
+                <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10">
+                  {/* Replace with actual embed */}
+                  <div className="grid h-full place-items-center bg-black/60">
+                    <Video className="h-10 w-10 opacity-70" />
+                    <p className="mt-2 text-xs text-white/60">Feature reel or Golden Ticket set</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs text-white/60">Add a 60–90s sizzle reel. Host on YouTube/Vimeo for speed.</p>
+              </div>
+            </div>
+            <div className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-amber-500/10 blur-3xl" />
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* Logos / Seen on */}
+      <section>
+        <Container className="py-8">
+          <div className="flex flex-wrap items-center justify-center gap-8 opacity-70">
+            {LOGOS.map((src, i) => (
+              <div key={i} className="h-8 w-28 rounded bg-white/5" />
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Tour */}
+      <section id="tour" className="border-y border-white/10 bg-neutral-900/30">
+        <Container className="py-16">
+          <SectionTitle kicker="On Tour" title="Upcoming Dates" subtitle="Grab tickets before they’re gone." />
+          <div className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10">
+            {UPCOMING.map((show, i) => (
+              <div key={i} className="grid grid-cols-1 items-center gap-4 p-5 sm:grid-cols-4">
+                <div className="text-white/80 sm:col-span-1 sm:text-base"><strong>{show.date}</strong></div>
+                <div className="sm:col-span-2">
+                  <div className="flex items-center gap-2 text-white/90"><MapPin className="h-4 w-4" />{show.city}</div>
+                  <div className="text-sm text-white/60">{show.venue}</div>
+                </div>
+                <div className="sm:col-span-1 sm:justify-self-end">
+                  <Button as="a" href={show.link} className="rounded-xl bg-white text-black hover:bg-white/90">
+                    <Ticket className="h-4 w-4" /> Tickets
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-center text-sm text-white/60">For bookings and support slots, <a href="#contact" className="underline decoration-dotted underline-offset-4">contact the team</a>.</p>
+        </Container>
+      </section>
+
+      {/* Clips */}
+      <section id="clips">
+        <Container className="py-16">
+          <SectionTitle kicker="Watch" title="Clips & Crowd Work" subtitle="Short, high-energy bits that convert visitors to followers." />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {[1,2,3].map((n) => (
+              <div key={n} className="group overflow-hidden rounded-2xl border border-white/10">
+                <div className="aspect-video bg-black/60 grid place-items-center">
+                  <Play className="h-10 w-10 opacity-70 transition group-hover:scale-110" />
+                </div>
+                <div className="p-4">
+                  <h3 className="text-sm font-semibold">Clip Title #{n}</h3>
+                  <p className="mt-1 text-xs text-white/60">YouTube/TikTok embed or self-hosted MP4.</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* About */}
+      <section id="about" className="border-y border-white/10 bg-neutral-900/30">
+        <Container className="py-16">
+          <SectionTitle kicker="Meet JJ" title="Bio" subtitle="Short, booker-friendly, and quotable." />
+          <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-3">
+            <div className="md:col-span-2 space-y-4 text-white/80">
+              <p>
+                JJ Alexander is a stand-up comedian and writer based in Austin, TX. After earning a rare
+                <span className="mx-1 inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-xs font-semibold text-amber-300 ring-1 ring-amber-500/30"><Star className="h-3 w-3"/> Kill Tony Golden Ticket</span>,
+                JJ’s rapid-fire punchlines and fearless crowd work have packed clubs across the country.
+              </p>
+              <p>
+                He’s appeared at top rooms including Comedy Mothership, Comedy Works, and Hyena’s. Off-stage, JJ hosts a weekly podcast and writes bits that rack up millions of views across social.
+              </p>
+              <p>
+                Clean or club-dirty on request; always funny. For bookings and support slots, contact the team below.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <h3 className="text-sm font-semibold">Highlights</h3>
+              <ul className="mt-3 space-y-2 text-sm text-white/70">
+                <li>• Kill Tony Golden Ticket recipient</li>
+                <li>• 100k+ cross-platform followers (placeholder)</li>
+                <li>• Clubs: Mothership, Comedy Works, Hyena’s</li>
+                <li>• Podcast host: <em>Title TBD</em></li>
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Press Kit */}
+      <section id="press">
+        <Container className="py-16">
+          <SectionTitle kicker="For Bookers & Press" title="Electronic Press Kit (EPK)" subtitle="Everything you need in one download." />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-white/10 p-5">
+              <h3 className="font-semibold">One‑Sheet PDF</h3>
+              <p className="mt-2 text-sm text-white/70">Bio, credits, ‘as seen on’, 2–3 quotes, contact.</p>
+              <Button as="a" href="#" className="mt-4 w-full rounded-xl bg-white text-black">Download</Button>
+            </div>
+            <div className="rounded-2xl border border-white/10 p-5">
+              <h3 className="font-semibold">Headshots & Stills</h3>
+              <p className="mt-2 text-sm text-white/70">Portrait, stage shots, transparent logo.</p>
+              <Button as="a" href="#" className="mt-4 w-full rounded-xl border border-white/20 bg-transparent text-white">Open Folder</Button>
+            </div>
+            <div className="rounded-2xl border border-white/10 p-5">
+              <h3 className="font-semibold">Stage Requirements</h3>
+              <p className="mt-2 text-sm text-white/70">Mic, audio playback, lighting preferences.</p>
+              <Button as="a" href="#" className="mt-4 w-full rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-300">View PDF</Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Testimonials */}
+      <section>
+        <Container className="py-16">
+          <SectionTitle kicker="Word on the street" title="What People Say" />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {TESTIMONIALS.map((t, i) => (
+              <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <p className="text-white/80">“{t.quote}”</p>
+                <p className="mt-4 text-sm text-white/60">— {t.source}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="border-t border-white/10 bg-neutral-900/40">
+        <Container className="py-16">
+          <SectionTitle kicker="Bookings" title="Contact" subtitle="Clubs, theaters, podcasts, brand work." />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="md:col-span-2">
+              <form className="space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <input className="w-full rounded-xl border border-white/10 bg-black/40 p-3 text-sm outline-none placeholder:text-white/40" placeholder="Your name" />
+                  <input className="w-full rounded-xl border border-white/10 bg-black/40 p-3 text-sm outline-none placeholder:text-white/40" placeholder="Email" />
+                </div>
+                <input className="w-full rounded-xl border border-white/10 bg-black/40 p-3 text-sm outline-none placeholder:text-white/40" placeholder="Organization / Club" />
+                <textarea rows={4} className="w-full rounded-xl border border-white/10 bg-black/40 p-3 text-sm outline-none placeholder:text-white/40" placeholder="Tell us about the gig (location, date range, budget)"></textarea>
+                <Button className="rounded-xl bg-amber-400 text-black">Send</Button>
+              </form>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5 text-sm text-white/70">
+              <p className="flex items-center gap-2"><Mail className="h-4 w-4" /> booking@jjalexandercomedy.com</p>
+              <div className="mt-4 flex items-center gap-3">
+                <a href="#" aria-label="Instagram" className="rounded-xl border border-white/10 p-2 hover:bg-white/10"><Instagram className="h-4 w-4"/></a>
+                <a href="#" aria-label="Twitter" className="rounded-xl border border-white/10 p-2 hover:bg-white/10"><Twitter className="h-4 w-4"/></a>
+                <a href="#" aria-label="YouTube" className="rounded-xl border border-white/10 p-2 hover:bg-white/10"><Youtube className="h-4 w-4"/></a>
+                <a href="#" aria-label="Facebook" className="rounded-xl border border-white/10 p-2 hover:bg-white/10"><Facebook className="h-4 w-4"/></a>
+              </div>
+              <p className="mt-4">Press: press@jjalexandercomedy.com</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10">
+        <Container className="flex flex-col items-center justify-between gap-3 py-8 text-xs text-white/50 sm:flex-row">
+          <p>© {new Date().getFullYear()} JJ Alexander. All rights reserved.</p>
+          <p>
+            Site by <a href="https://nevadamorentals.com" className="underline decoration-dotted underline-offset-4">NevadaMoRentals.com</a>
+          </p>
+        </Container>
+      </footer>
+    </div>
+  );
+}
